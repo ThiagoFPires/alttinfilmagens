@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  
+    <g transform="translate(960, 358) scale(2.95) translate(-518, -196)">
+      
+        <g fill="none" stroke="#111114" stroke-width="5.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10">
+          <polyline points="481,205 513,157 526.5,177.5" />
+          <polyline points="491.2,186.5 483,174 443,234 484,234 505,202.5 519,202.5 531.4,184.0 544.0,184.0" />
+        </g>
+        
+      <g fill="none" stroke="#111114" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 544.2 197.2
+                 L 546.8 201.0
+                 L 549.0 201.0
+                 C 550.2 201.0, 550.8 201.6, 550.8 202.8
+                 L 550.8 212.2
+                 C 550.8 213.4, 550.2 214.0, 549.0 214.0
+                 L 530.0 214.0
+                 C 528.8 214.0, 528.2 213.4, 528.2 212.2
+                 L 528.2 204.2" />
+        <circle cx="539.5" cy="207.5" r="3.3" stroke-width="2.4" />
+      </g>
+      <g fill="#111114" stroke="none">
+        <path d="M 531.0 181.2
+                 L 546.5 181.2
+                 C 549.8 181.2, 551.8 182.8, 553.2 186.2
+                 L 577 186.2
+                 L 577 179.8
+                 C 577 178.2, 582.4 178.2, 582.4 179.8
+                 L 582.4 189.0
+                 C 582.4 190.8, 581.0 191.8, 578.8 191.8
+                 L 553.2 191.8
+                 C 551.2 195.8, 549.0 197.8, 545.2 197.8
+                 L 534.5 197.8
+                 C 532.0 197.8, 531.0 196.2, 531.0 193.5
+                 Z" />
+        <ellipse cx="569.2" cy="175.4" rx="8.6" ry="2.3" />
+        <ellipse cx="590.2" cy="175.4" rx="8.6" ry="2.3" />
+      </g>
+    </g>
+    
+  
+    <g transform="translate(960, 590) scale(1.0) translate(-960, -590)">
+      <g fill="#111114" stroke="none">
+        <polygon points="486,650 536,530 550,530 600,650 581.5,650 543,554 504.5,650" />
+        <polygon points="694,530 710.5,530 710.5,632.5 775,632.5 775,650 694,650" />
+        <polygon points="860,530 954,530 954,547.5 915.2,547.5 915.2,650 898.8,650 898.8,547.5 860,547.5" />
+        <polygon points="1038,530 1132,530 1132,547.5 1093.2,547.5 1093.2,650 1076.8,650 1076.8,547.5 1038,547.5" />
+        <rect x="1226" y="530" width="17.5" height="120" />
+        <polygon points="1336,650 1336,530 1351.5,530 1417.5,624 1417.5,530 1434,530 1434,650 1418.5,650 1352.5,556 1352.5,650" />
+      </g>
+      <g>
+        <text x="968" y="752" fill="#111114" font-family="'Montserrat', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="500" letter-spacing="17" text-anchor="middle" opacity="0.95">FILMAGENS AÉREAS</text>
+      </g>
+    </g>
+    
+</svg>
