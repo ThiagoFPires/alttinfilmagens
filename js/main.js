@@ -438,7 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 7. Smart WhatsApp Quote Builder Form
+  // 7. Smart WhatsApp Quote Builder Form + Clickable Service Cards
   const chipBtns = document.querySelectorAll('.chip-btn');
   chipBtns.forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -447,6 +447,39 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const quoteForm = document.getElementById('quoteForm');
+  const entregaSelect = document.getElementById('clienteEntrega');
+
+  document.querySelectorAll('[data-select-service]').forEach((card) => {
+    card.addEventListener('click', () => {
+      const wanted = (card.getAttribute('data-select-service') || '').split('|').filter(Boolean);
+      const wantedFormat = card.getAttribute('data-select-format') || '';
+
+      if (wanted.length) {
+        chipBtns.forEach((chip) => {
+          const val = chip.getAttribute('data-value');
+          if (wanted.includes(val)) {
+            chip.classList.add('selected');
+          } else {
+            chip.classList.remove('selected');
+          }
+        });
+      }
+
+      if (wantedFormat && entregaSelect) {
+        Array.from(entregaSelect.options).forEach((opt) => {
+          if (opt.value === wantedFormat) {
+            entregaSelect.value = wantedFormat;
+          }
+        });
+      }
+
+      if (quoteForm) {
+        quoteForm.classList.add('highlight-flash');
+        setTimeout(() => quoteForm.classList.remove('highlight-flash'), 1200);
+      }
+    });
+  });
+
   if (quoteForm) {
     quoteForm.addEventListener('submit', (e) => {
       e.preventDefault();

@@ -228,19 +228,19 @@ textarea {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .nav-ig-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.06em;
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
   color: var(--text-muted);
-  padding: 8px 12px;
+  padding: 8px 11px;
   border: 1px solid var(--line-strong);
   border-radius: 2px;
   transition: border-color 0.2s ease, color 0.2s ease;
@@ -249,6 +249,29 @@ textarea {
 .nav-ig-link:hover {
   border-color: var(--gold);
   color: var(--text);
+}
+
+.nav-quote-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: rgba(197, 165, 101, 0.14);
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  padding: 8px 14px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-quote-btn:hover {
+  background: var(--gold);
+  color: var(--bg);
 }
 
 .mobile-toggle {
@@ -721,11 +744,16 @@ textarea {
   justify-content: space-between;
   gap: 28px;
   background: transparent;
+  cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
 .service-card:hover {
   background-color: var(--bg-surface);
+}
+
+.service-card:hover h3 {
+  color: var(--gold);
 }
 
 .service-num {
@@ -742,6 +770,7 @@ textarea {
   font-size: 1.14rem;
   font-weight: 600;
   margin-bottom: 10px;
+  transition: color 0.2s ease;
 }
 
 .service-card p {
@@ -751,6 +780,10 @@ textarea {
 }
 
 .service-scope {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.05em;
@@ -758,6 +791,21 @@ textarea {
   color: var(--text-dim);
   padding-top: 16px;
   border-top: 1px solid var(--line);
+}
+
+.service-cta-arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.service-card:hover .service-cta-arrow {
+  color: var(--gold);
+  transform: translateX(3px);
+}
+
+.quote-form.highlight-flash {
+  border-color: var(--gold);
 }
 
 /* Instagram Section (Clean Flat Grid, No Rainbow Ring) */
@@ -1466,8 +1514,12 @@ a.contact-row:hover strong {
   .mobile-toggle {
     display: inline-flex;
   }
-  .nav-ig-link span {
+  .nav-ig-link {
     display: none;
+  }
+  .nav-quote-btn {
+    padding: 7px 11px;
+    font-size: 0.68rem;
   }
   .hero {
     padding: 120px 0 48px;

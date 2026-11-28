@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alttinfilmangens.vercel.app/sitemap.xml
+Sitemap: https://www.alttinfilmagens.com.br/sitemap.xml
