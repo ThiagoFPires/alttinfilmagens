@@ -309,23 +309,103 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 6b. Interactive Before/After Terrain Demarcation Slider
+  // 6b. Interactive Before/After Terrain Demarcation Slider (Pointer + Touch + Keyboard)
   const terrainCompare = document.getElementById('terrainCompare');
-  const terrainRange = document.getElementById('terrainCompareRange');
-  if (terrainCompare && terrainRange) {
-    const updateSplit = (val) => {
-      const clamped = Math.max(4, Math.min(96, Number(val)));
-      terrainCompare.style.setProperty('--split', `${clamped}%`);
+  if (terrainCompare) {
+    let currentSplit = 36;
+    let isDragging = false;
+
+    const updateSplit = (pct) => {
+      const clamped = Math.max(2, Math.min(98, pct));
+      currentSplit = clamped;
+      terrainCompare.style.setProperty('--split', `${clamped.toFixed(2)}%`);
+      terrainCompare.setAttribute('aria-valuenow', String(Math.round(clamped)));
       const beforeBadge = terrainCompare.querySelector('.compare-badge-before');
       if (beforeBadge) {
         beforeBadge.style.opacity = clamped < 22 ? '0' : '1';
       }
     };
 
-    terrainRange.addEventListener('input', (e) => {
-      updateSplit(e.target.value);
+    const setFromClientX = (clientX) => {
+      const rect = terrainCompare.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      updateSplit(pct);
+    };
+
+    terrainCompare.addEventListener('dragstart', (e) => e.preventDefault());
+
+    // Pointer events (Mouse, Pen, Touch in modern browsers)
+    terrainCompare.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      if (e.pointerType === 'mouse') e.preventDefault();
+      isDragging = true;
+      terrainCompare.classList.add('is-dragging');
+      if (terrainCompare.setPointerCapture) {
+        try {
+          terrainCompare.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      }
+      setFromClientX(e.clientX);
     });
-    updateSplit(terrainRange.value);
+
+    terrainCompare.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      setFromClientX(e.clientX);
+    });
+
+    const stopDrag = (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      terrainCompare.classList.remove('is-dragging');
+      if (e && e.pointerId !== undefined && terrainCompare.releasePointerCapture) {
+        try {
+          terrainCompare.releasePointerCapture(e.pointerId);
+        } catch (_) {}
+      }
+    };
+
+    terrainCompare.addEventListener('pointerup', stopDrag);
+    terrainCompare.addEventListener('pointercancel', stopDrag);
+
+    // Fallback Touch events for older mobile WebViews (e.g. Instagram in-app browser)
+    if (!('PointerEvent' in window)) {
+      terrainCompare.addEventListener(
+        'touchstart',
+        (e) => {
+          if (!e.touches.length) return;
+          isDragging = true;
+          terrainCompare.classList.add('is-dragging');
+          setFromClientX(e.touches[0].clientX);
+        },
+        { passive: true }
+      );
+      terrainCompare.addEventListener(
+        'touchmove',
+        (e) => {
+          if (!isDragging || !e.touches.length) return;
+          setFromClientX(e.touches[0].clientX);
+        },
+        { passive: true }
+      );
+      terrainCompare.addEventListener('touchend', () => {
+        isDragging = false;
+        terrainCompare.classList.remove('is-dragging');
+      });
+    }
+
+    // Keyboard Left/Right support
+    terrainCompare.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        updateSplit(currentSplit - 5);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        updateSplit(currentSplit + 5);
+      }
+    });
+
+    updateSplit(36);
 
     // Subtle one-time reveal hint when scrolled into view
     if ('IntersectionObserver' in window) {
@@ -339,13 +419,14 @@ document.addEventListener('DOMContentLoaded', () => {
               let start = null;
               const duration = 900;
               const animateHint = (ts) => {
-                if (!start) start = ts;
+                if (!start || isDragging) {
+                  if (isDragging) return;
+                  start = ts;
+                }
                 const p = Math.min(1, (ts - start) / duration);
-                const wave = Math.sin(p * Math.PI) * 12;
-                const v = Math.round(36 + wave);
-                terrainRange.value = String(v);
-                updateSplit(v);
-                if (p < 1) requestAnimationFrame(animateHint);
+                const wave = Math.sin(p * Math.PI) * 14;
+                updateSplit(36 + wave);
+                if (p < 1 && !isDragging) requestAnimationFrame(animateHint);
               };
               requestAnimationFrame(animateHint);
             }

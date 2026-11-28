@@ -536,6 +536,19 @@ textarea {
 
 .compare-slider {
   --split: 36%;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.compare-slider:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.compare-slider.is-dragging .compare-handle {
+  background: var(--gold);
+  color: var(--bg);
+  transform: translate(-50%, -50%) scale(1.1);
 }
 
 .compare-after-layer {

@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
 
   <!-- Structured Data: LocalBusiness / ProfessionalService + FAQPage (Google SEO Ubá & Zona da Mata) -->
   <script type="application/ld+json">
@@ -438,7 +438,7 @@
 
       <div class="mapping-showcase">
         <div>
-          <div class="mapping-visual compare-slider" id="terrainCompare" style="--split: 36%;">
+          <div class="mapping-visual compare-slider" id="terrainCompare" style="--split: 36%;" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="36" aria-label="Arraste para comparar a foto aérea bruta com a demarcação técnica de perímetro da ALTTIN">
             <!-- Base Layer: Raw Aerial Photo (Antes) -->
             <img src="assets/img/real_propriedade_4k.jpg" width="1920" height="1080" decoding="async" alt="Foto aérea zenital 90 graus original sem demarcação" loading="lazy" />
             <span class="compare-badge compare-badge-before" aria-hidden="true">Antes · Foto Bruta</span>
@@ -487,8 +487,6 @@
                 </svg>
               </div>
             </div>
-
-            <input type="range" class="compare-range" id="terrainCompareRange" min="4" max="96" value="36" aria-label="Arraste para comparar a foto aérea bruta com a demarcação técnica de perímetro da ALTTIN" />
           </div>
           <div class="mapping-caption-bar">
             <span>&larr; ARRASTE PARA COMPARAR ANTES E DEPOIS &rarr;</span>
@@ -1020,6 +1018,6 @@
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>
