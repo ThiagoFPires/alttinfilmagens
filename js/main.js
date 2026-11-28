@@ -113,6 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxMediaWrap = document.getElementById('lightboxMediaWrap');
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxWaBtn = document.getElementById('lightboxWaBtn');
+  const lightboxWaLabel = document.getElementById('lightboxWaLabel');
   const lightboxClose = document.getElementById('lightboxClose');
 
   function openLightbox({ type, src, mobileSrc, poster, title, orientation, waText }) {
@@ -153,10 +154,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     lightboxTitle.textContent = title || 'ALTTIN Filmagens Aéreas';
+    if (lightboxWaLabel) {
+      lightboxWaLabel.textContent = type === 'video' ? 'Quero um vídeo assim' : 'Quero fotos assim';
+    }
     if (lightboxWaBtn) {
-      lightboxWaBtn.href = buildWhatsAppUrl(
-        waText || `Olá Thiago! Vi "${title}" no portfólio da ALTTIN e gostaria de solicitar um orçamento.`
-      );
+      const defaultMsg =
+        type === 'video'
+          ? `Olá Thiago! Assisti ao vídeo "${title}" no portfólio da ALTTIN e gostaria de solicitar um orçamento nesse estilo.`
+          : `Olá Thiago! Vi a captação "${title}" no portfólio da ALTTIN e gostaria de solicitar um orçamento.`;
+      lightboxWaBtn.href = buildWhatsAppUrl(waText || defaultMsg);
     }
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -302,6 +308,54 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // 6b. Interactive Before/After Terrain Demarcation Slider
+  const terrainCompare = document.getElementById('terrainCompare');
+  const terrainRange = document.getElementById('terrainCompareRange');
+  if (terrainCompare && terrainRange) {
+    const updateSplit = (val) => {
+      const clamped = Math.max(4, Math.min(96, Number(val)));
+      terrainCompare.style.setProperty('--split', `${clamped}%`);
+      const beforeBadge = terrainCompare.querySelector('.compare-badge-before');
+      if (beforeBadge) {
+        beforeBadge.style.opacity = clamped < 22 ? '0' : '1';
+      }
+    };
+
+    terrainRange.addEventListener('input', (e) => {
+      updateSplit(e.target.value);
+    });
+    updateSplit(terrainRange.value);
+
+    // Subtle one-time reveal hint when scrolled into view
+    if ('IntersectionObserver' in window) {
+      let hinted = false;
+      const cmpObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !hinted) {
+              hinted = true;
+              cmpObserver.disconnect();
+              let start = null;
+              const duration = 900;
+              const animateHint = (ts) => {
+                if (!start) start = ts;
+                const p = Math.min(1, (ts - start) / duration);
+                const wave = Math.sin(p * Math.PI) * 12;
+                const v = Math.round(36 + wave);
+                terrainRange.value = String(v);
+                updateSplit(v);
+                if (p < 1) requestAnimationFrame(animateHint);
+              };
+              requestAnimationFrame(animateHint);
+            }
+          });
+        },
+        { threshold: 0.45 }
+      );
+      cmpObserver.observe(terrainCompare);
+    }
+  }
 
   // 7. Smart WhatsApp Quote Builder Form
   const chipBtns = document.querySelectorAll('.chip-btn');

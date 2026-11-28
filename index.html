@@ -236,8 +236,8 @@
   <section class="hero" id="inicio">
     <div class="hero-media">
       <video id="heroVideo" muted loop playsinline preload="auto" poster="assets/img/real_lazer_piscina_4k.jpg"
-        data-src-desktop="assets/video/hero-loop.mp4?v=3"
-        data-src-mobile="assets/video/hero-loop-mobile.mp4?v=3">
+        data-src-desktop="assets/video/hero-loop.mp4?v=4"
+        data-src-mobile="assets/video/hero-loop-mobile.mp4?v=4">
       </video>
       <script>
         (function () {
@@ -269,11 +269,12 @@
             <a href="#portfolio" class="btn btn-primary">Ver Trabalhos</a>
             <button type="button" class="btn btn-outline"
               data-lightbox-type="video"
-              data-lightbox-src="assets/video/showreel-16x9.mp4?v=3"
-              data-lightbox-src-mobile="assets/video/showreel-16x9-4g.mp4?v=3"
+              data-lightbox-src="assets/video/showreel-16x9.mp4?v=4"
+              data-lightbox-src-mobile="assets/video/showreel-16x9-4g.mp4?v=4"
               data-lightbox-poster="assets/img/real_lazer_piscina_4k.jpg"
               data-lightbox-orient="horizontal"
-              data-lightbox-title="Tour Aéreo ALTTIN — Captação 4K">
+              data-lightbox-title="Tour Aéreo ALTTIN — Captação 4K"
+              data-lightbox-wa="Olá Thiago! Assisti ao Tour Aéreo 4K no site da ALTTIN e gostaria de fazer um orçamento nesse formato.">
               <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
               Assistir Filme
             </button>
@@ -327,10 +328,11 @@
         <article class="portfolio-card featured-wide" data-category="videos imoveis">
           <div class="portfolio-thumb"
             data-lightbox-type="video"
-            data-lightbox-src="assets/video/showreel-16x9.mp4?v=3"
-            data-lightbox-src-mobile="assets/video/showreel-16x9-4g.mp4?v=3"
+            data-lightbox-src="assets/video/showreel-16x9.mp4?v=4"
+            data-lightbox-src-mobile="assets/video/showreel-16x9-4g.mp4?v=4"
             data-lightbox-orient="horizontal"
-            data-lightbox-title="Tour Aéreo — Paisagismo, Arquitetura e Lazer">
+            data-lightbox-title="Tour Aéreo — Paisagismo, Arquitetura e Lazer"
+            data-lightbox-wa="Olá Thiago! Vi o filme horizontal 'Tour Aéreo — Arquitetura, Jardins e Piscina' no site da ALTTIN e gostaria de orçar um vídeo parecido.">
             <img src="assets/img/real_lazer_piscina_4k.jpg" width="1920" height="1080" decoding="async" alt="Vista aérea top-down com drone de área de lazer, piscina e jardins em Ubá MG" loading="lazy" />
             <div class="play-trigger">
               <div class="play-circle" aria-label="Reproduzir filme">
@@ -436,21 +438,61 @@
 
       <div class="mapping-showcase">
         <div>
-          <div class="mapping-visual">
-            <img src="assets/img/real_propriedade_4k.jpg" width="1920" height="1080" decoding="async" alt="Vista zenital 90 graus de propriedade em Ubá MG com demarcação técnica de perímetro" loading="lazy" />
-            <svg class="mapping-svg-overlay" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
-              <polygon class="lot-polygon" points="72,66 896,24 926,506 108,518" />
-              <rect x="68" y="62" width="8" height="8" fill="#f3f3ef" />
-              <rect x="892" y="20" width="8" height="8" fill="#f3f3ef" />
-              <rect x="922" y="502" width="8" height="8" fill="#f3f3ef" />
-              <rect x="104" y="514" width="8" height="8" fill="#f3f3ef" />
-              <rect x="390" y="26" width="184" height="26" fill="rgba(10,10,10,0.85)" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
-              <text x="482" y="43" fill="#f3f3ef" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5" text-anchor="middle">FRENTE · ACESSO PRINCIPAL</text>
-            </svg>
+          <div class="mapping-visual compare-slider" id="terrainCompare" style="--split: 36%;">
+            <!-- Base Layer: Raw Aerial Photo (Antes) -->
+            <img src="assets/img/real_propriedade_4k.jpg" width="1920" height="1080" decoding="async" alt="Foto aérea zenital 90 graus original sem demarcação" loading="lazy" />
+            <span class="compare-badge compare-badge-before" aria-hidden="true">Antes · Foto Bruta</span>
+
+            <!-- Clipped Layer: Technical Demarcation (Depois) -->
+            <div class="compare-after-layer" aria-hidden="true">
+              <img src="assets/img/real_propriedade_4k.jpg" width="1920" height="1080" decoding="async" alt="" loading="lazy" />
+              <svg class="mapping-svg-overlay" viewBox="0 0 960 540" preserveAspectRatio="none">
+                <!-- Outer soft gold halo + crisp perimeter -->
+                <polygon class="lot-polygon-glow" points="72,66 896,24 926,506 108,518" />
+                <polygon class="lot-polygon" points="72,66 896,24 926,506 108,518" />
+
+                <!-- Internal highlight around pool & leisure area -->
+                <rect x="524" y="322" width="164" height="106" rx="2" fill="rgba(197,165,101,0.12)" stroke="#c5a565" stroke-width="1.3" stroke-dasharray="4 3" />
+                <line x1="606" y1="322" x2="606" y2="294" stroke="#c5a565" stroke-width="1.2" />
+                <rect x="518" y="270" width="176" height="24" fill="rgba(10,10,10,0.88)" stroke="rgba(197,165,101,0.55)" stroke-width="1" />
+                <text x="606" y="286" fill="#c5a565" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2" text-anchor="middle">ÁREA DE LAZER · PISCINA</text>
+
+                <!-- Survey Corner Vertices -->
+                <rect x="67" y="61" width="10" height="10" fill="#0a0a0a" stroke="#c5a565" stroke-width="2" />
+                <rect x="891" y="19" width="10" height="10" fill="#0a0a0a" stroke="#c5a565" stroke-width="2" />
+                <rect x="921" y="501" width="10" height="10" fill="#0a0a0a" stroke="#c5a565" stroke-width="2" />
+                <rect x="103" y="513" width="10" height="10" fill="#0a0a0a" stroke="#c5a565" stroke-width="2" />
+
+                <!-- Front Access Callout -->
+                <rect x="372" y="26" width="236" height="28" fill="rgba(10,10,10,0.9)" stroke="rgba(255,255,255,0.35)" stroke-width="1" />
+                <text x="490" y="44" fill="#f3f3ef" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4" text-anchor="middle">FRENTE · ACESSO PRINCIPAL (54m)</text>
+
+                <!-- Right Lateral Dimension -->
+                <rect x="764" y="246" width="144" height="24" fill="rgba(10,10,10,0.88)" stroke="rgba(255,255,255,0.25)" stroke-width="1" />
+                <text x="836" y="262" fill="#f3f3ef" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2" text-anchor="middle">DIVISA LATERAL · 38m</text>
+
+                <!-- Area Stamp Bottom Right -->
+                <rect x="652" y="464" width="252" height="30" fill="rgba(10,10,10,0.92)" stroke="#c5a565" stroke-width="1" />
+                <text x="778" y="483" fill="#f3f3ef" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.3" text-anchor="middle">ÁREA TOTAL · 2.050 m²</text>
+              </svg>
+              <span class="compare-badge compare-badge-after">Depois · Demarcação ALTTIN</span>
+            </div>
+
+            <!-- Draggable Divider Line & Handle -->
+            <div class="compare-divider" aria-hidden="true">
+              <div class="compare-handle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 3 12 9 6"></polyline>
+                  <polyline points="15 6 21 12 15 18"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <input type="range" class="compare-range" id="terrainCompareRange" min="4" max="96" value="36" aria-label="Arraste para comparar a foto aérea bruta com a demarcação técnica de perímetro da ALTTIN" />
           </div>
           <div class="mapping-caption-bar">
-            <span>TOMADA ORTOGONAL 90° REAL — ALTTIN</span>
-            <span>DELIMITAÇÃO DE PERÍMETRO NA EDIÇÃO</span>
+            <span>&larr; ARRASTE PARA COMPARAR ANTES E DEPOIS &rarr;</span>
+            <span>TOMADA ORTOGONAL 90° REAL</span>
           </div>
         </div>
 
@@ -969,7 +1011,11 @@
       <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fechar visualização">&times;</button>
       <div class="lightbox-media-wrap" id="lightboxMediaWrap"></div>
       <div class="lightbox-bar">
-        <strong id="lightboxTitle" style="font-family:var(--font-display);font-size:0.92rem;font-weight:500">ALTTIN Filmagens Aéreas</strong>
+        <strong id="lightboxTitle" class="lightbox-title">ALTTIN Filmagens Aéreas</strong>
+        <a href="#" id="lightboxWaBtn" target="_blank" rel="noopener noreferrer" class="lightbox-wa-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>
+          <span id="lightboxWaLabel">Quero um vídeo assim</span>
+        </a>
       </div>
     </div>
   </div>
