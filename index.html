@@ -233,10 +233,23 @@
   <!-- HERO SECTION -->
   <section class="hero" id="inicio">
     <div class="hero-media">
-      <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/img/real_lazer_piscina_4k.jpg">
-        <source src="assets/video/hero-loop-mobile.mp4" type="video/mp4" media="(max-width: 768px)" />
-        <source src="assets/video/hero-loop.mp4" type="video/mp4" />
+      <video id="heroVideo" muted loop playsinline preload="auto" poster="assets/img/real_lazer_piscina_4k.jpg"
+        data-src-desktop="assets/video/hero-loop.mp4?v=3"
+        data-src-mobile="assets/video/hero-loop-mobile.mp4?v=3">
       </video>
+      <script>
+        (function () {
+          var v = document.getElementById('heroVideo');
+          if (!v) return;
+          var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          if (c && (c.saveData || c.effectiveType === 'slow-2g' || c.effectiveType === '2g')) return;
+          var isMobile = window.matchMedia('(max-width: 768px)').matches;
+          v.src = isMobile ? v.getAttribute('data-src-mobile') : v.getAttribute('data-src-desktop');
+          v.load();
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        })();
+      </script>
       <div class="hero-overlay"></div>
     </div>
 
@@ -254,8 +267,8 @@
             <a href="#portfolio" class="btn btn-primary">Ver Trabalhos</a>
             <button type="button" class="btn btn-outline"
               data-lightbox-type="video"
-              data-lightbox-src="assets/video/showreel-16x9.mp4"
-              data-lightbox-src-mobile="assets/video/showreel-16x9-4g.mp4"
+              data-lightbox-src="assets/video/showreel-16x9.mp4?v=3"
+              data-lightbox-src-mobile="assets/video/showreel-16x9-4g.mp4?v=3"
               data-lightbox-poster="assets/img/real_lazer_piscina_4k.jpg"
               data-lightbox-orient="horizontal"
               data-lightbox-title="Tour Aéreo ALTTIN — Captação 4K">
@@ -312,8 +325,8 @@
         <article class="portfolio-card featured-wide" data-category="videos imoveis">
           <div class="portfolio-thumb"
             data-lightbox-type="video"
-            data-lightbox-src="assets/video/showreel-16x9.mp4"
-            data-lightbox-src-mobile="assets/video/showreel-16x9-4g.mp4"
+            data-lightbox-src="assets/video/showreel-16x9.mp4?v=3"
+            data-lightbox-src-mobile="assets/video/showreel-16x9-4g.mp4?v=3"
             data-lightbox-orient="horizontal"
             data-lightbox-title="Tour Aéreo — Paisagismo, Arquitetura e Lazer">
             <img src="assets/img/real_lazer_piscina_4k.jpg" width="1920" height="1080" decoding="async" alt="Vista aérea top-down com drone de área de lazer, piscina e jardins em Ubá MG" loading="lazy" />
@@ -349,8 +362,8 @@
         <article class="portfolio-card" data-category="videos imoveis">
           <div class="portfolio-thumb"
             data-lightbox-type="video"
-            data-lightbox-src="assets/video/master-chale.mp4"
-            data-lightbox-src-mobile="assets/video/master-chale-4g.mp4"
+            data-lightbox-src="assets/video/master-chale.mp4?v=3"
+            data-lightbox-src-mobile="assets/video/master-chale-4g.mp4?v=3"
             data-lightbox-orient="vertical"
             data-lightbox-title="Reels Imobiliário 4K — Chalé e Área Gourmet">
             <img src="assets/img/poster-chale-reel.jpg" width="1920" height="3414" decoding="async" alt="Reels vertical 4K de imóvel rural, chalé e lazer" loading="lazy" />
@@ -386,7 +399,7 @@
         <article class="portfolio-card" data-category="videos terrenos">
           <div class="portfolio-thumb"
             data-lightbox-type="video"
-            data-lightbox-src="assets/video/reel-insta-01.mp4"
+            data-lightbox-src="assets/video/reel-insta-01.mp4?v=3"
             data-lightbox-orient="vertical"
             data-lightbox-title="Reel @alttinfilmagens — Sobrevoo de Mata e Propriedade">
             <img src="assets/img/real_paisagismo_4k.jpg" width="1920" height="1080" decoding="async" alt="Vista zenital com drone de paisagismo e caminhos em pedra" loading="lazy" />
@@ -578,7 +591,7 @@
         <article class="ig-card">
           <div class="ig-carousel-stage" style="cursor:pointer"
             data-lightbox-type="video"
-            data-lightbox-src="assets/video/reel-insta-01.mp4"
+            data-lightbox-src="assets/video/reel-insta-01.mp4?v=3"
             data-lightbox-orient="vertical"
             data-lightbox-title="Reel @alttinfilmagens">
             <span class="ig-type-icon">REEL</span>

@@ -8,15 +8,15 @@ function isDataSaverOrSlowNetwork() {
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   if (!conn) return false;
   if (conn.saveData) return true;
-  if (conn.effectiveType && ['slow-2g', '2g', '3g'].includes(conn.effectiveType)) return true;
+  if (conn.effectiveType && ['slow-2g', '2g'].includes(conn.effectiveType)) return true;
   return false;
 }
 
 function shouldPreferMobileStream() {
   if (isDataSaverOrSlowNetwork()) return true;
-  if (window.innerWidth <= 820) return true;
+  if (window.innerWidth <= 768) return true;
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  if (conn && typeof conn.downlink === 'number' && conn.downlink > 0 && conn.downlink < 5) {
+  if (conn && conn.effectiveType && ['slow-2g', '2g', '3g'].includes(conn.effectiveType)) {
     return true;
   }
   return false;
@@ -47,36 +47,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 1b. Smart 4G Hero Background Video (Save-Data protection + Viewport Pause)
+  // 1b. Smart 4G Hero Background Video (Viewport Pause)
   const heroVideo = document.getElementById('heroVideo');
-  if (heroVideo) {
-    if (isDataSaverOrSlowNetwork()) {
-      heroVideo.pause();
-      heroVideo.removeAttribute('autoplay');
-      heroVideo.querySelectorAll('source').forEach((s) => s.removeAttribute('src'));
-      heroVideo.load();
-    } else {
-      const tryPlayHero = () => {
-        const p = heroVideo.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      };
-      tryPlayHero();
+  if (heroVideo && heroVideo.getAttribute('src')) {
+    const tryPlayHero = () => {
+      const p = heroVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
 
-      if ('IntersectionObserver' in window) {
-        const heroObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                tryPlayHero();
-              } else {
-                heroVideo.pause();
-              }
-            });
-          },
-          { threshold: 0.08 }
-        );
-        heroObserver.observe(heroVideo);
-      }
+    if ('IntersectionObserver' in window) {
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              tryPlayHero();
+            } else {
+              heroVideo.pause();
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      heroObserver.observe(heroVideo);
     }
   }
 
