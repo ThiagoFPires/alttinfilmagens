@@ -4,6 +4,24 @@ function buildWhatsAppUrl(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+function isDataSaverOrSlowNetwork() {
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (!conn) return false;
+  if (conn.saveData) return true;
+  if (conn.effectiveType && ['slow-2g', '2g', '3g'].includes(conn.effectiveType)) return true;
+  return false;
+}
+
+function shouldPreferMobileStream() {
+  if (isDataSaverOrSlowNetwork()) return true;
+  if (window.innerWidth <= 820) return true;
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn && typeof conn.downlink === 'number' && conn.downlink > 0 && conn.downlink < 5) {
+    return true;
+  }
+  return false;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Sticky Navbar & Mobile Menu
   const navbar = document.getElementById('navbar');
@@ -27,6 +45,39 @@ document.addEventListener('DOMContentLoaded', () => {
     navLinks.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
+  }
+
+  // 1b. Smart 4G Hero Background Video (Save-Data protection + Viewport Pause)
+  const heroVideo = document.getElementById('heroVideo');
+  if (heroVideo) {
+    if (isDataSaverOrSlowNetwork()) {
+      heroVideo.pause();
+      heroVideo.removeAttribute('autoplay');
+      heroVideo.querySelectorAll('source').forEach((s) => s.removeAttribute('src'));
+      heroVideo.load();
+    } else {
+      const tryPlayHero = () => {
+        const p = heroVideo.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      };
+      tryPlayHero();
+
+      if ('IntersectionObserver' in window) {
+        const heroObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                tryPlayHero();
+              } else {
+                heroVideo.pause();
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        heroObserver.observe(heroVideo);
+      }
+    }
   }
 
   // 2. Wire quick WhatsApp triggers with custom pre-filled messages
@@ -64,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Cinema Lightbox Modal (Videos with Sound + High-Res Photos)
+  // 4. Cinema Lightbox Modal (Adaptive 4G Videos + High-Res Photos)
   const lightbox = document.getElementById('lightbox');
   const lightboxInner = document.getElementById('lightboxInner');
   const lightboxMediaWrap = document.getElementById('lightboxMediaWrap');
@@ -72,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxWaBtn = document.getElementById('lightboxWaBtn');
   const lightboxClose = document.getElementById('lightboxClose');
 
-  function openLightbox({ type, src, title, orientation, waText }) {
+  function openLightbox({ type, src, mobileSrc, poster, title, orientation, waText }) {
     lightboxMediaWrap.innerHTML = '';
     if (orientation === 'vertical') {
       lightboxInner.classList.add('vertical-video');
@@ -81,11 +132,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (type === 'video') {
+      const loader = document.createElement('span');
+      loader.className = 'lightbox-loader';
+      loader.textContent = 'Carregando vídeo...';
+      lightboxMediaWrap.appendChild(loader);
+
       const video = document.createElement('video');
-      video.src = src;
+      const finalSrc = mobileSrc && shouldPreferMobileStream() ? mobileSrc : src;
+      video.src = finalSrc;
+      video.preload = 'auto';
+      if (poster) video.poster = poster;
       video.controls = true;
       video.autoplay = true;
       video.playsInline = true;
+      video.addEventListener(
+        'canplay',
+        () => {
+          loader.remove();
+        },
+        { once: true }
+      );
       lightboxMediaWrap.appendChild(video);
     } else {
       const img = document.createElement('img');
@@ -112,9 +178,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-lightbox-src]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
+      const thumbImg = trigger.querySelector('img');
       openLightbox({
         type: trigger.getAttribute('data-lightbox-type') || 'image',
         src: trigger.getAttribute('data-lightbox-src'),
+        mobileSrc: trigger.getAttribute('data-lightbox-src-mobile') || '',
+        poster: trigger.getAttribute('data-lightbox-poster') || (thumbImg ? thumbImg.getAttribute('src') : ''),
         title: trigger.getAttribute('data-lightbox-title'),
         orientation: trigger.getAttribute('data-lightbox-orient') || 'horizontal',
         waText: trigger.getAttribute('data-lightbox-wa'),
@@ -134,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 5. Interactive Instagram Carousels
+  // 5. Interactive Instagram Carousels (Lazy neighbor preloading to save 4G data)
   document.querySelectorAll('[data-carousel]').forEach((carouselEl) => {
     let slides = [];
     try {
@@ -144,10 +213,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (!slides.length) return;
 
-    slides.forEach((url) => {
-      const pre = new Image();
-      pre.src = url;
-    });
+    const preloaded = new Set([0]);
+    const preloadSlide = (i) => {
+      const norm = ((i % slides.length) + slides.length) % slides.length;
+      if (!preloaded.has(norm)) {
+        preloaded.add(norm);
+        const pre = new Image();
+        pre.src = slides[norm];
+      }
+    };
 
     let idx = 0;
     const imgEl = carouselEl.querySelector('.ig-slide-img');
@@ -156,12 +230,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const dotsWrap = carouselEl.querySelector('.carousel-dots');
     const counterEl = carouselEl.querySelector('.ig-slide-counter');
 
-    const goToSlide = (newIdx) => {
+    const goToSlide = (newIdx, userTriggered = false) => {
       idx = ((newIdx % slides.length) + slides.length) % slides.length;
       carouselEl.setAttribute('data-active-index', String(idx));
       if (imgEl) {
-        imgEl.removeAttribute('loading');
+        if (userTriggered) imgEl.removeAttribute('loading');
         imgEl.src = slides[idx];
+      }
+      if (userTriggered && !isDataSaverOrSlowNetwork()) {
+        preloadSlide(idx + 1);
+        preloadSlide(idx - 1);
       }
       if (counterEl) {
         counterEl.textContent = `${idx + 1}/${slides.length}`;
@@ -180,14 +258,14 @@ document.addEventListener('DOMContentLoaded', () => {
       prevBtn.onclick = (e) => {
         e.preventDefault();
         e.stopPropagation();
-        goToSlide(idx - 1);
+        goToSlide(idx - 1, true);
       };
     }
     if (nextBtn) {
       nextBtn.onclick = (e) => {
         e.preventDefault();
         e.stopPropagation();
-        goToSlide(idx + 1);
+        goToSlide(idx + 1, true);
       };
     }
     if (dotsWrap) {
@@ -196,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!dot) return;
         e.preventDefault();
         e.stopPropagation();
-        goToSlide(Number(dot.getAttribute('data-dot-index')));
+        goToSlide(Number(dot.getAttribute('data-dot-index')), true);
       });
     }
     if (imgEl) {
@@ -211,10 +289,29 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     }
 
-    goToSlide(0);
+    goToSlide(0, false);
   });
 
-  // 6. Smart WhatsApp Quote Builder Form
+  // 6. FAQ Accordion
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach((item) => {
+    const btn = item.querySelector('.faq-trigger');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      faqItems.forEach((other) => {
+        other.classList.remove('open');
+        const otherBtn = other.querySelector('.faq-trigger');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // 7. Smart WhatsApp Quote Builder Form
   const chipBtns = document.querySelectorAll('.chip-btn');
   chipBtns.forEach((chip) => {
     chip.addEventListener('click', () => {

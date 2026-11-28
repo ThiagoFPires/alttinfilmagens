@@ -831,6 +831,172 @@ textarea {
   text-decoration: underline;
 }
 
+/* FAQ Accordion Section (Architectural Hairline Grid) */
+.faq-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.faq-aside {
+  padding-top: 6px;
+}
+
+.faq-aside p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.faq-aside-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(197, 165, 101, 0.4);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.faq-aside-link:hover {
+  color: var(--text);
+  border-bottom-color: var(--text);
+}
+
+.faq-list {
+  border-top: 1px solid var(--line);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 24px 0;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 28px;
+  gap: 14px;
+  align-items: baseline;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.faq-trigger:hover .faq-question {
+  color: var(--gold);
+}
+
+.faq-num {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.faq-question {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.faq-icon {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  justify-self: end;
+  align-self: center;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  background-color: currentColor;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.faq-icon::before {
+  top: 7px;
+  left: 1px;
+  width: 14px;
+  height: 1.5px;
+}
+
+.faq-icon::after {
+  top: 1px;
+  left: 7px;
+  width: 1.5px;
+  height: 14px;
+}
+
+.faq-item.open .faq-icon {
+  color: var(--gold);
+}
+
+.faq-item.open .faq-icon::after {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item.open .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-answer {
+  padding: 0 36px 26px 56px;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  line-height: 1.72;
+  max-width: 760px;
+}
+
+/* Regional Coverage SEO Box */
+.region-coverage {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.region-coverage-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.region-coverage p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.68;
+}
+
 /* Contact & Quote Section (Clean Architectural Split, No Neon Box) */
 .quote-wrapper {
   display: grid;
@@ -879,7 +1045,7 @@ a.contact-row:hover strong {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
-  background: var(--bg-alt);
+  background: var(--bg-surface);
   border: 1px solid var(--line);
   border-radius: 2px;
   padding: 36px;
@@ -1038,9 +1204,24 @@ a.contact-row:hover strong {
 }
 
 .lightbox-media-wrap {
+  position: relative;
   width: 100%;
+  min-height: 220px;
   border: 1px solid var(--line);
   background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-loader {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  pointer-events: none;
 }
 
 .lightbox-media-wrap video,
@@ -1086,6 +1267,7 @@ a.contact-row:hover strong {
   .editorial-head,
   .hero-grid,
   .mapping-showcase,
+  .faq-layout,
   .quote-wrapper {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
@@ -1099,6 +1281,15 @@ a.contact-row:hover strong {
 @media (max-width: 768px) {
   .container {
     padding: 0 20px;
+  }
+  .faq-trigger {
+    grid-template-columns: 32px minmax(0, 1fr) 22px;
+    gap: 10px;
+    padding: 20px 0;
+  }
+  .faq-answer {
+    padding: 0 8px 22px 42px;
+    font-size: 0.9rem;
   }
   .nav-links {
     position: fixed;

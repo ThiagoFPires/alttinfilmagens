@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alttinfilmangens.vercel.app/sitemap.xml
