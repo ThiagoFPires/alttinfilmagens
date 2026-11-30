@@ -255,6 +255,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 500;
@@ -269,8 +270,18 @@ textarea {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.nav-quote-btn svg {
+  color: var(--gold);
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
 .nav-quote-btn:hover {
   background: var(--gold);
+  color: var(--bg);
+}
+
+.nav-quote-btn:hover svg {
   color: var(--bg);
 }
 
