@@ -86,6 +86,40 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // 2b. Smooth scroll for internal section anchors without adding #hash to the URL
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    if (anchor.hasAttribute('data-wa-msg') || anchor.id === 'lightboxWaBtn') return;
+    anchor.addEventListener('click', (e) => {
+      const targetId = (anchor.getAttribute('href') || '').slice(1);
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+
+      e.preventDefault();
+      if (navLinks) navLinks.classList.remove('open');
+
+      if (targetId === 'inicio') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    });
+  });
+
+  if (window.location.hash) {
+    const initialTarget = document.getElementById(window.location.hash.slice(1));
+    if (initialTarget) {
+      setTimeout(() => {
+        initialTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }, 60);
+    }
+  }
+
   // 3. Portfolio Category Filter
   const filterBtns = document.querySelectorAll('.filter-btn');
   const portfolioCards = document.querySelectorAll('.portfolio-card');
